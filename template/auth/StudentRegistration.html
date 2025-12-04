@@ -1,0 +1,45 @@
+{% extends "index.html" %}
+
+{% block content %}
+<main>
+        <section class="form-container">
+            <div class="form-wrapper">
+                <div class="title">
+                    <h2>REGISTRATION</h2>
+                </div>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                
+                <div class="input">
+                    <label for="">Phone</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number">
+                </div>
+                <div class="input">
+                    <label for="">School</label>
+                    <select name="school" id="" >
+                        <option value="">--select school--</option>
+                        {% for item in school %}
+                        <option value="{{item.id}}">{{item.short_name}}</option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+                <div class="input">
+                    <label for="">School Id Number</label>
+                    <input type="text" name="id-number" placeholder="Enter your id number">
+                </div>
+                <div class="input">
+                    <label for="">Gender</label>
+                    <select name="gender" id="">
+                        <option value="">--select gender--</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+                <button>Register</button>
+                
+            </form>
+            </div>
+        </section>
+    </main>
+{% endblock  %}

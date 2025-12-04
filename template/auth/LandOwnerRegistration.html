@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% block content %}
+<main>
+        <section class="form-container">
+            <div class="form-wrapper">
+                <div class="title">
+                    <h2>LAND-OWNER REGISTRATION </h2>
+                    <p>Welcome {{request.user.username}} you should register below</p>
+                </div>
+                <form action="" method='POST'>
+                    {% csrf_token %}
+                
+                <div class="input">
+                    <label for="">Phone</label>
+                    <input type="tel" name="phone" maxlength="13" 
+                    placeholder="Enter your phone number">
+                </div>
+                <div class="input">
+                    <label for="">District</label>
+                    <select name="district" id="" >
+                        <option value="">--select district--</option>
+                        <option value="Blantyre">Blantyre</option>
+                        <option value="Thyolo">Thyolo</option>
+                        <option value="Zomba">Zomba</option>
+                        <option value="Lilongwe">Lilongwe</option>
+                        <option value="Mzuzu">Mzuzu</option>
+                        <option value="Chiradzulu">Chiradzulu</option>
+                        <option value="Zomba">Zomba</option>
+
+                    </select>
+                </div>
+                <div class="input">
+                    <label for="">Location</label>
+                    <input type="text" name="location" placeholder="Enter your Area name">
+                </div>
+                
+                <button>Register</button>
+                
+            </form>
+            </div>
+        </section>
+    </main>
+{% endblock  %}

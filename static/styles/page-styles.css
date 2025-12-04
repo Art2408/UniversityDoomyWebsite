@@ -1,0 +1,1147 @@
+:root{
+    --primary:#2293fd;
+    --secondary:#fd6722;
+    --secondary-dark:hsl(19,98%,40%);
+    --accent:#332f2d;
+    --bg-color:#000039;
+    --timing:all 300ms ease-in;
+}
+
+
+
+
+
+body{
+    background-color: #fff;
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{
+    list-style: none;
+    text-decoration: none;
+}
+
+.main-section{
+    padding:7rem 20px 1rem;
+}
+
+
+.hero-container .hero-wrapper{
+    padding: 6rem 20px 20px;
+    display: flex;
+    justify-content: center;
+    background-image:  linear-gradient(to bottom , rgba(0,0,0,0.9),rgba(0,0,0,0.6)) ,url("../default/bg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 90vh;
+}
+.hero-container .hero-wrapper .hero{
+    width: 600px;
+    padding: 1rem 0px 0px;
+}
+.hero h1{
+    color: var(--secondary);
+    text-align: center;
+}
+.hero h3{
+    text-align: center;
+    font-weight: 500;
+    color:#fff;
+}
+.hero-btn{
+    display: flex;
+    justify-content: center;
+    gap:40px;
+    margin: 20px 0px 10px;
+    align-items: center;
+}
+.hero-btn .book-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius: 30px;
+    background-color: var(--secondary);
+    color:#fff;
+    font-size:18px;
+    transition: var(--timing);
+
+}
+.hero-btn .book-btn:hover{
+    background-color: var(--secondary-dark);
+}
+
+.hero-btn .register{
+    padding:8.5px 20px;
+    border:1.5px solid var(--primary);
+    border-radius: 30px;
+    background-color: transparent;
+    font-size:18px;
+    color:#fff;
+    transition: var(--timing);
+}
+
+.hero-btn .register:hover{
+    background-color: var(--primary);
+}
+
+/* ------------- home page styles -------------- */
+
+.title{
+    padding: 8px 0px;
+}
+.title h2{
+    text-align: center;
+}
+
+.container{
+    padding: 1rem;
+}
+.card-wrapper{
+    display: flex;
+    justify-content: center;
+    row-gap: 20px;
+    column-gap: 30px;
+    flex-wrap: wrap;
+    padding: 1rem 0px;
+    margin-bottom: 1rem;
+}
+.card{
+    width: 300px;
+}
+.card img{
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px 0px 20px 0px;
+}
+.card .card-text{
+    padding: 0px 10px;
+}
+.card-text h3{
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 18px;
+    font-size: 20px;
+}
+.card-text p{
+    line-height: 24px;
+    color:rgba(0,0,0,0.6);
+    font-weight: 500;
+}
+.card-text h4{
+    font-weight: 500;
+    line-height: 24px;
+    font-size: 20px;
+    color:var(--secondary);
+}
+.card-text h4 span{
+    font-size: 16px;
+}
+.card-text button{
+    cursor: pointer;
+    width: 100%; 
+    background-color:black;
+}
+.card-text button:hover{
+    background-color: var(--accent);
+}
+.home-btn{
+    display: flex;
+    justify-content: center;
+    margin: 20px 0px;
+}
+.home-btn .see-more{
+    padding: 10px 20px;
+    font-weight: 400;
+    font-size:18px;
+    background-color:var(--secondary);
+    border-radius: 20px;
+    color:#fff;
+    transition: var(--timing);
+}
+.home-btn .see-more:hover{
+    background-color: var(--secondary-dark);
+}
+.service-container{
+    display: flex;
+    justify-content: center;
+}
+.service-wrapper{
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.service-image img{
+    width: 500px;
+    height: 400px;
+    border-radius: 30px;
+}
+.service-text h3{
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.service-text .service-tab{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.service-tab .number{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--secondary);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+}
+.service-tab p{
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.service-paragraph{
+    display: flex;
+    justify-content: center;
+    padding: 20px 0px;
+}
+.service-quote{
+    width: 700px;
+    text-align: center;
+}
+.service-quote h3{
+    font-size: 24px;
+    font-weight: 600;
+    color:var(--secondary);
+
+}
+.service-quote p{
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+
+.school-wrapper{
+    background-color: #f4f4f4;
+    padding: 1rem 0px;
+}
+
+
+
+.card2{
+    width: 100px;
+}
+.card2 img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 100%;
+}
+.card2-text h2{
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+    color: var(--bg-color);
+}
+
+
+/* ------------- footer section styles --------------- */
+
+
+footer{
+    background-color: var(--bg-color);
+    color:#fff;
+}
+.footer-wrapper{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.footer-info{
+    width: 400px;
+}
+.footer-info h3{
+    color:var(--secondary);
+    line-height: 10px;
+    font-size: 24px;
+}
+.footer-info p{
+    font-weight: 500;
+}
+.footer-links ul{
+    list-style: none;
+}
+.footer-links li {
+            margin-bottom: 12px;
+        }
+.footer-links li a{
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--timing);
+    list-style:circle;
+
+}
+.footer-links li a:hover{
+    color:var(--secondary);
+}
+.footer-school{
+    width: 400px;
+}
+
+.footer-bar{
+    padding: 1rem;
+}
+.footer-bar p{
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+/* --------------- screen media breakpoint ------------------------- */
+/* ------------ mobile phone ------------------------- */
+
+@media screen and (max-width:475px) {
+    .service-image img{
+        width: 100%;
+        height: 300px;
+    }
+    .service-text .service-tab{
+        flex-direction: column;
+    }
+    .service-tab p{
+        text-align: center;
+    }
+    .service-quote{
+        width: 100%;
+        text-align: start;
+    }
+}
+
+
+
+
+
+
+
+/* ----------------------------- details page ----------------------------------- */
+
+.detail-container{
+    display: flex;
+    justify-content: center;
+
+}
+.detail-wrapper{
+    display: flex;
+    width: 900px;
+    gap: 20px;
+    flex-wrap:wrap;
+}
+.detail-image img{
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius:30px;
+}
+.detail-text{
+    flex:1;
+}
+
+.detail-text h2{
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 20px;
+}
+.detail-text h3{
+    font-weight:500;
+    font-size:18px;
+    line-height: 18px;
+    color:rgba(0, 0, 0, .7)
+}
+.detail-text p{
+    font-size: 16px;
+    font-weight: 500;
+    color:rgba(0, 0, 0, .5)
+
+}
+
+.detail-quantiy{
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 40px;
+    row-gap: 5px;
+}
+.detail-quantiy  span{
+    border-radius: 4px;
+    padding: 4px 2px;
+    font-size: 20px;
+    color: var(--bg-color);
+}
+.detail-quantiy p{
+    font-size: 24px;
+    color: var(--secondary);
+}
+.detail-text h4{
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 10px;
+    color:var(--secondary);
+}
+
+.detail-btn{
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    
+}
+
+.detail-btn .book-btn{
+    padding: 10px 20px;
+    border:none;
+    background-color: var(--secondary);
+    color:#fff;
+    font-size:17px;
+    border-radius:30px;
+    transition: var(--timing);
+}
+.detail-btn .book-btn:hover{
+    background-color: var(--secondary-dark);
+}
+
+.detail-btn .contact-btn{
+    padding: 8px 20px;
+    border:2px solid var(--bg-color);
+    font-size:17px;
+    border-radius:30px;
+    transition: var(--timing);
+    color:var(--bg-color);
+    background-color: #fff;
+}
+.detail-btn .contact-btn:hover{
+    background-color: var(--bg-color);
+    color:#fff;
+
+}
+
+@media screen and (max-width:475px) {
+    main{
+        padding: 5rem 10px 1rem;
+    }
+    .detail-wrapper{
+        width: 100%;
+    }
+    .detail-image{
+        width: 100%;
+    }
+    .detail-image img{
+        width: 100%;
+        height: 300px;
+    }
+}
+
+
+
+/* ------------------------------ accommodation page style ---------------------------- */
+
+.search-wrapper .search-bar{
+    width: 500px;
+    box-shadow: 2px 3px 6px rgba(0,0,0,0.4);
+    border-radius: 30px;
+
+}
+.search-container{
+    padding: 1.5rem 0px;
+}
+.search-wrapper{
+    display: flex;
+    justify-content: center;
+}
+.search-bar .search-items{
+    display: flex;
+}
+.search-bar .search-items input{
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 12px;
+    background-color: transparent;
+    font-size: 18px;
+}
+.search-bar .search-items button{
+    border: none;
+    background-color: var(--secondary);
+    border-radius: 0px 30px 30px 0px;
+    color:#fff;
+    padding: 0px 10px;
+    transition: var(--timing);
+}
+.search-bar .search-items button:hover{
+    background-color: var(--secondary-dark);
+}
+
+@media screen and (max-width:475px) {
+    .search-wrapper .search-bar{
+        width: 90%;
+    }
+}
+
+
+
+/* ---------------- school pages styles ------------------------- */
+
+.card3{
+    width: 200px;
+    background-color: #f9f9f9;
+    align-content: center;
+    padding: 5px;
+    border-radius: 10px;
+}
+.card3 img{
+    width: 200px;
+    border-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+}
+.card3 h2{
+    color: var(--secondary);
+    font-weight: 600;
+    text-align: center;
+}
+
+
+
+
+
+
+.uni-wrapper{
+    display: flex;
+    gap: 30px;
+    background-color: #f8f8f8;
+    padding: 1rem;
+    border-radius: 30px;
+    flex-wrap: wrap;
+}
+
+.uni-logo img{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 100%;
+}
+.uni-text h2{
+    font-weight: 500;
+    line-height: 20px;
+}
+.uni-text h4{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+}
+
+.uni-book{
+    display: flex;
+    gap: 20px;
+}
+.uni-book .book-cont{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.uni-book .booked-cont{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+}
+.uni-book h3{
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 10px;
+
+}
+.uni-book p{
+    padding: 5px 10px;
+    border-radius: 30px;
+}
+.book-cont .book{
+    background-color:var(--bg-color) ;
+    color: #fff;
+}
+.booked-cont .booked{
+    background-color: var(--secondary);
+    color:#fff;
+}
+
+.location-wrapper ul{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+.location-wrapper li{
+    padding: 5px 16px ;
+    background-color: var(--accent);
+    border-radius: 30px;
+}
+.location-wrapper a{
+    color: #fff;
+}
+
+
+/* --------------- screen media breakpoints ------------------- */
+
+/* ------ mobile phone ------- */
+
+@media screen and (max-width:475px) {
+    main{
+        padding: 4rem 0px 10px;
+    }
+    .uni-wrapper{
+        padding: 10px ;
+    }
+    .uni-text h2{
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    .location-wrapper ul{
+        overflow-y: scroll;
+    }
+}
+
+
+
+
+/* ---------------- profile page styles ---------------------- */
+
+
+.profile-wrapper{
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.profile-wrapper img{
+    width: 150px;
+    height: 150px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+.profile-text h2{
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 18px;
+}
+.profile-text h3{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #222;
+}
+.profile-text h4{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+}
+.profile-btn{
+    display: flex;
+    gap: 60px;
+}
+
+
+
+
+
+
+dialog{
+    width: 600px;
+    padding:1rem 10px;
+    border-radius:5px;
+    border: none;
+    backdrop-filter: black;
+    box-shadow: 2px , 0px , 6px rgba(0,0,0,.3);
+    
+}
+.head{
+    display: flex;
+}
+.close-btn{
+    padding: 4px 6px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #eee;
+    border: none;
+    border-radius: 100px;
+    outline: none;
+}
+dialog .close-btn img{
+    width: 20px;
+}
+dialog .input-wrapper{
+    display: flex;
+    gap:20px;
+}
+dialog .input{
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0px;
+}
+.input label{
+    font-size: 18px;
+    font-weight: 600;
+}
+.input input , select{
+    padding: 10px;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+.image-input{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.image-input label{
+    padding: 10px;
+    background-color: #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.image-input button{
+    background-color: #333;
+}
+.image-input button:hover{
+    background-color: #222;
+}
+
+dialog .form-btn button{
+    width: 100%;
+}
+
+
+
+
+.active-container{
+    display: flex;
+    justify-content: center;
+    padding: 1rem ;
+    margin: 1.5rem 0px;
+}
+.active-wrapper{
+    width: 100%;
+}
+
+.active-card{
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 20px;
+    border-radius: 4px;
+    background-color: #f4f1ed;
+
+}
+.active-images img{
+    width: 400px;
+    height: 300px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.active-text{
+    max-width: 600px;
+    flex: 1;
+}
+.active-text h2{
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 20px;
+}
+.active-text h4{
+    font-size: 18px;
+    font-weight: 500;
+}
+.active-text p{
+    font-weight: 500;
+}
+
+.no-active-card{
+    padding: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.no-active-card a{
+    color: var(--secondary);
+    text-decoration: underline;
+    text-align: center;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 5px;
+    border: none;
+}
+thead {
+    background-color: #817a7a;
+    
+    
+}
+thead th{
+    padding: 10px 5px;
+    color:#fff;
+    text-align: start;
+}
+
+table img{
+    width: 60px;
+    height: 60px;
+    object-fit: fill;
+    border-radius: 10px;
+}
+
+tr td{
+    padding: 14px 10px;
+    font-size: 16px;
+    font-weight: 500;
+}
+table tbody tr:nth-child(odd) td{
+    background-color: #e7eee0;
+}
+
+.no-history{
+    padding: 1rem;
+}
+.no-history p{
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+@media screen and (max-width:475px) {
+    
+    dialog{
+        width: 100%;
+    }
+    dialog .input{
+        padding:8px 0px;
+    }
+    dialog .input-wrapper{
+        display: block;
+    }
+    .active-wrapper{
+        width: 100%;
+        
+    }
+    .active-card{
+        box-shadow: none;
+        padding: 4px;
+    }
+
+    table{
+        max-width: 100%;
+    }
+    table td:nth-child(1){
+        display: none;
+    }
+    table th:nth-child(1){
+        display: none;
+    }
+    
+}
+
+
+
+
+/* -------------- booking page style --------------------------- */
+.book-container{
+    display: flex;
+    justify-content: center;
+}
+.book-wrapper{
+    width: 700px;
+    display: flex;
+    gap:20px;
+}
+.book-image img{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+.book-text h2{
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 18px;
+}
+.book-text h4{
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 16px;
+}
+.col-card{
+    display: flex;
+    gap: 10px;
+}
+
+.input{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0px;
+    flex-basis: 50%;
+}
+.input label{
+    font-weight: 500;
+    font-size: 18px;
+}
+.input select ,input{
+    padding: 10px 20px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    outline: none;
+    font-weight: 500;
+    font-size: 17px;
+    background-color: #fdfdfd;
+}
+
+.book-btn{
+    padding: 10px 20px;
+    width: 100%;
+    border: none;
+    background-color: #000039;
+    color:#fff;
+    border-radius: 30px;
+    font-size: 18px;
+    margin: 10px 0px;
+    transition: var(--timing);
+}
+.book-btn:hover{
+    background-color: var(--secondary-dark);
+}
+
+
+/* ----------------- Land Owner Profile page styles ----------------------- */
+.land-main{
+    padding: 5rem 20px 1rem;
+}
+.profile-wrapper{
+    display: flex;
+    gap: 30px;
+}
+.profile-wrapper img{
+    width: 150px;
+    height: 150px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+.profile-text h2{
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 18px;
+}
+.profile-text h3{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #222;
+}
+.profile-text h4{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+}
+.profile-btn{
+    display: flex;
+    gap: 60px;
+}
+
+
+.pay-container{
+    background-color: #e2f7f7;
+    padding: 1rem;
+}
+.pay-container h3{
+    font-weight: 600;
+    font-size: 20px;
+}
+.pay-wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.pay-card{
+    box-shadow: 1px 2px 4px rgba(0 , 0 ,0 ,0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: #fdfdfd;
+}
+.pay-card h3{
+    font-weight: 600;
+    color: var(--secondary);
+}
+.pay-card p{
+    font-size: 16px;
+    font-weight: 500;
+}
+.pay-btn{
+    padding: 16px 0px 5px;
+}
+
+.land-booked-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    row-gap: 20px;
+    column-gap: 10px;
+}
+
+.booked-card{
+    display: flex;
+    gap: 10px;
+    padding: 8px 0px;
+    border-top: 1.5px solid #444;
+}
+.booked-card img{
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.booked-card .booked-text {
+    flex: 1;
+}
+.booked-text h5{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--secondary);
+}
+.booked-text h3{
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--accent);
+
+}
+.booked-text h4{
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 16px;
+    color: rgba(0, 0, 0 ,0.35);
+}
+
+
+.land-card-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    row-gap: 30px;
+    column-gap: 20px;
+}
+.land-card{
+    display: flex;
+    box-shadow: 1px 2px 4px rgba(0 , 0 ,0 ,0.2);
+    gap: 1rem;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius:10px;
+    background-color: #fdfdfd;
+
+}
+.land-card:hover{
+    background-color: #f9f9f9;
+}
+.land-card img{
+    width: 200px;
+    height: 150px;
+    border-radius:4px;
+}
+.land-card-text h3{
+    color: #222;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+}
+.land-card-btn{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.land-card-btn button{
+    padding: 8px 16px;
+    border:none;
+    border-radius:10px;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    transition: var(--timing);
+}
+.land-card-btn .edit-btn{
+    background-color: var(--accent);
+}
+.land-card-btn .edit-btn:hover{
+    background-color: #222;
+}
+.land-card-btn .del-btn{
+    background-color: #fd1917;
+}
+.del-btn:hover{
+    background-color: hsl(10,98%,40%);
+}
+
+.land-btn{
+    padding: 16px 0px 0px;
+}
+
+
+/* -------- create accommodation listing form style ---------------------  */
+
+.listing-form-container{
+    display: flex;
+    justify-content: center;
+}
+.listing-form-wrapper form{
+    width: 500px;
+}
+.listing-form-container form input{
+    width:100%;
+    padding: 10px 20px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    outline: none;
+    font-weight: 500;
+    font-size: 17px;
+    background-color: #fdfdfd;
+
+}
+.listing-form-container form textarea{
+    width:100%;
+     padding: 10px 20px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    outline: none;
+    font-weight: 500;
+    font-size: 17px;
+    background-color: #fdfdfd;
+    height: 100px;
+    resize: none;
+}
+
+.listing-form-wrapper form button{
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    width: 100%;
+    margin-top: 10px;
+}

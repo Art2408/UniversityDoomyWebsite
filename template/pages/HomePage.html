@@ -1,0 +1,145 @@
+{% extends "index.html" %} {% block content %}
+{% load static %}
+<header>
+  {% include "../components/NavBar.html" %}
+  <div class="hero-container">
+    <div class="hero-wrapper">
+      <div class="hero">
+        <h1>BOOK ACCOMMODATION THAT SUIT YOUR NEEDS</h1>
+        <h3>
+          Do not panic how you can find the accommodation that suit your need
+          when you are going to university. With one click find 100+
+          accommodations around Malawi
+        </h3>
+
+        <div class="hero-btn">
+          <a href="../pages/AccommodationPage.html">
+            <button class="book-btn">Book Now</button>
+          </a>
+          <a href="../auth/Register.html">
+            <button class="register">Register</button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="">
+  <section class="container">
+    <div class="">
+      <div class="title">
+        <h2>POPULAR ROOMS</h2>
+      </div>
+      <div class="card-wrapper">
+        {% for item in listings %}
+        <div class="card">
+          <a href="{% url 'listing-detail' item.id %}">
+            {% if item.accommodation %}
+              {% for image  in item.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+            <div class="card-text">
+              <h3>{{item.title}}</h3>
+              <p>{{item.description|truncatewords:15}}</p>
+              <h4>MK {{item.price}} <span>/month</span></h4>
+              <a href="{% url 'booking' item.id %}">
+                <button class="btn-fill">Book Now</button>
+              </a>
+            </div>
+          </a>
+        </div>
+        
+        {% endfor %}
+      </div>
+      <div class="home-btn">
+        <a href="" class="see-more">explore more</a>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="title">
+      <h2>OUR SERVICES</h2>
+    </div>
+    <div class="service-container">
+      <div class="service-wrapper">
+        <div class="service-image">
+          <img src="{% static 'default/man.jpg' %}" alt="" />
+        </div>
+        <div class="service-text">
+          <h3>THE PLATFORM HELPS</h3>
+          <div class="service">
+            <div class="service-tab">
+              <div class="number">1</div>
+              <p>Helps new students to find accommodation easy and fast</p>
+            </div>
+            <div class="service-tab">
+              <div class="number">2</div>
+              <p>Helps the studens do not panic about accommodation</p>
+            </div>
+            <div class="service-tab">
+              <div class="number">3</div>
+              <p>Provide easy ways for accommodation payments with security</p>
+            </div>
+            <div class="service-tab">
+              <div class="number">4</div>
+              <p>
+                Allow students to find accommodation that suit their needs and
+                budget
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-paragraph">
+      <div class="service-quote">
+        <h3>HOW WE HELP STUDENTS</h3>
+        <p>
+          Most students failed to find accommodation that suit thier needs and
+          meet their expenses.This problem affect many students who want to
+          continue their education , mostly it affect students who just started
+          thier university
+        </p>
+        <p>
+          This platform provide the opportunity to the students to search for
+          accommodation that suit their needs and expenses without waisting
+          energy and money
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="school-wrapper">
+      <div class="title">
+        <h2>UNIVERSITIES AND COLLEGES</h2>
+        <p>
+          The list of Universities and Colleges that support for online
+          accommodation booking.
+        </p>
+      </div>
+      <div class="card-wrapper">
+        {% for item in schools %}
+        <a href="{% url  'school-details' item.id %}">
+          <div class="card2">
+          <img src="{{item.logo.url}}" alt="" />
+          <div class="card2-text">
+            <h2>{{item.short_name}}</h2>
+          </div>
+        </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="">
+      <div class="title">
+        <h2></h2>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% include "../components/Footer.html" %}
+{%endblock%}

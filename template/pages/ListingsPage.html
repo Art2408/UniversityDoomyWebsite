@@ -1,0 +1,49 @@
+{% extends "index.html" %}
+{% block content %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+    <main class="main-section">
+        <section class="search-container">
+            <div class="search-wrapper">
+                <div class="search-bar">
+                    <form action="" method="get">
+                        <div class="search-items">
+                            <input type="text" name="query" placeholder="search accommodation , location ,prices"> 
+                            <button class="">search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="container">
+    <div class="">
+      <div class="title">
+        <h2>POPULAR ROOMS</h2>
+      </div>
+      <div class="card-wrapper">
+        {% for item in listings %}
+        <div class="card">
+          <a href="{% url 'listing-detail' item.id %}">
+            {% if item.accommodation %}
+              {% for image  in item.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+            <div class="card-text">
+              <h3>{{item.title}}</h3>
+              <p>{{item.description|truncatewords:15}}</p>
+              <h4>MK {{item.price}} <span>/month</span></h4>
+              <a href="{% url 'booking' item.id %}">
+                <button class="btn-fill">Book Now</button>
+              </a>
+            </div>
+          </a>
+        </div>
+        
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+    </main>
+{% endblock  %}

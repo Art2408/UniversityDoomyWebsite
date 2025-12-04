@@ -1,0 +1,23 @@
+{% extends "index.html" %}
+{% block content %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+<main class="land-main">
+        <section class="listing-form-container">
+            <div class="listing-form-wrapper">
+                <div class="title">
+                    <h2>CREATE LISTING</h2>
+                </div>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                <div class="input">
+                    {{form.as_p}}
+                </div>
+                <button class="btn-fill">Create Listing</button>
+            </form>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}

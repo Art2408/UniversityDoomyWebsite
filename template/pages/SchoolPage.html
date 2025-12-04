@@ -1,0 +1,36 @@
+{% extends "index.html" %}
+{% block content %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+<main class="main-section">
+        <section class="search-container">
+            <div class="search-wrapper">
+                <div class="search-bar">
+                    <form action="">
+                        <div class="search-items">
+                            <input type="text" placeholder="search accommodation , location ,prices"> 
+                            <button class="">search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="container">
+            <div class="card-wrapper">
+            {% for school in schools %}
+            <a href="{% url 'school-details' school.id %}">
+                <div class="card3">
+                    <img src="{{school.logo.url}}" alt="">
+                    <div class="card3-text">
+                        <h2>{{school.short_name}}</h2>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+                        
+          </div>
+        </section>
+    </main>
+
+{%endblock%}

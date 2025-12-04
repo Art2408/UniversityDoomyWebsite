@@ -1,0 +1,29 @@
+{% extends "index.html" %}
+
+{% block content %}
+<main>
+      <section class="form-container">
+        <div class="form-wrapper">
+          <div class="title">
+            <h2>LOG IN WITH DOOM</h2>
+          </div>
+          <form action="" method="POST">
+            {% csrf_token %}
+            <div class="input">
+              <label for="">Email</label>
+              <input type="email" name= "email" placeholder="Enter your email" />
+            </div>
+            <div class="input">
+              <label for="">Password</label>
+              <input type="password" name="password" placeholder="Enter your password" />
+            </div>
+            
+            <button>Log In</button>
+            <a href="{% url 'signup' %}">
+              <button type="button" class="register-btn">Sign Up</button>
+            </a>
+          </form>
+        </div>
+      </section>
+    </main>
+{% endblock  %}

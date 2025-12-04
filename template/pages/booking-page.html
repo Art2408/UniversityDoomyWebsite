@@ -1,0 +1,50 @@
+{% extends "index.html" %}
+{% block content %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+<main class="main-section">
+      <section class="book-container">
+        <div class="book-section">
+          <div class="title">
+            <h2>BOOKING PAGE</h2>
+          </div>
+          <div class="book-wrapper">
+            <div class="book-image">
+             {% if listing.accommodation %}
+              {% for image  in listing.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+            </div>
+            <div class="book-text">
+              <h2>{{listing.title}}</h2>
+              <h4>MK {{listing.price}} <span>/month</span></h4>
+            </div>
+          </div>
+          <div class="book-detail">
+            <div class="title">
+                <h3>BOOKING INFO</h3>
+            </div>
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="col-card">
+                  <div class="input">
+                    <label for="">Booking Date</label>
+                    <input type="date" name="booking-date">
+                </div>
+                <div class="input">
+                    <label for="">Expire Date</label>
+                    <input type="date" name="expire-date">
+
+                </div>
+                </div>
+                <button class="book-btn">BOOK </button>
+            </form>
+        </div>
+        </div>
+        
+      </section>
+
+    </main>
+{% endblock  %}

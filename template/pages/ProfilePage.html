@@ -1,0 +1,155 @@
+{% extends "index.html" %}
+{% block content %}
+{% load static %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+<main class="main-section">
+      <section class="profile-container container">
+        <div class="profile-wrapper">
+          {% if request.user.profile %}
+          <img src="{{request.user.profile.url}}" alt="" />
+          {% else %}
+          <img src="{% static 'default/profile.png' %}" alt="" />
+          {% endif %}
+          <div class="profile-text">
+            <h2>{{request.user.username}}</h2>
+            <h3>{{request.user.email}}</h3>
+            
+            {% if student %}
+            <h4>{{student.school.name}}</h4>
+            {% else %}
+            <a href="{% url 'student-registration' %}">register </a>
+            {% endif %}
+
+            <div class="profile-btn">
+              <button class="btn-fill" onclick="modal.showModal()">Update Profile</button>
+              <a href="{% url 'logout' %}">
+                <button class="btn-outline">Log Out</button>
+              </a>
+            </div>
+          </div>
+        </div>
+        <dialog id="modal">
+          <div class="">
+            <div class="head">
+              <h3>Update Profile</h3>
+            <button class="close-btn" onclick="modal.close()">
+              <img src="{% static 'icons/cancel.svg' %} " alt="">
+            </button>
+            </div>
+            <form action="" method="POST">
+              {% csrf_token %}
+              <div class="image-input">
+                <label for="" id="image-name">select profile image</label>
+                <input type="file" id="image-input" name="profile" hidden />
+                <button class="btn-fill" type="button" id="select-btn">select Profile Image</button>
+              </div>
+              <div class="input-wrapper">
+                <div class="input">
+                <label for="">User Name</label>
+                <input type="text" value="Mcarthur Sonani" name="name"/>
+                </div>
+                <div class="input">
+                <label for="">Phone Number</label>
+                <input type="tel" value="{{student.phone}}" placeholder="{{student.phone}}" name="phone"/>
+                </div>
+              </div>
+              <div class="input">
+                <label for="">Gender</label>
+                <select name="gender" id="">
+                  <option value="">--select gender--</option>
+                  <option value="">Female</option>
+                  <option value="">Male</option>
+                </select>
+              </div>
+              <div class="input">
+                <label for="">School</label>
+                <select name="school" id="" value="{{student.school}}">
+                  <option value="">--select school--</option>
+                  {% for item  in  school %}
+                  <option value="{{item.id}}">{{item.short_name}}</option>
+                  {% endfor %}
+                  
+                </select>
+              </div>
+              <div class="form-btn">
+              <button class="btn-fill" name="update">Update Profile</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </section>
+      <section class="active-container container">
+        <div class="active-wrapper">
+          <div class="title">
+            <h2>Your Accommodation</h2>
+          </div>
+          {% if booking %}
+          <div class="active-card">
+            {% for item in booking %}
+            <div class="active-images">
+              {% for image in item.accommodation.accommodation.all %}
+              <img src="{{image.image.url}}" alt="" />
+              {% endfor %}
+            </div>
+            <div class="active-text">
+              <h2>{{item.accommodation.title}}</h2>
+              <h4>Ndirande</h4>
+              <p>{{item.accommodation.description}}</p>
+              <h3>MK {{item.accommodation.price}}</h3>
+              <div class="profile-btn">
+                <button class="btn-fill">Rental paid</button>
+                <form method="POST">
+                  {% csrf_token %}
+                  <button class="btn-outline" name="unbooking">Move Out</button>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="no-active-card">
+            <a href="{% url 'school-page' %}">Book Accommodation Now</a>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+      <section class="profile-history container">
+        <div class="history-container">
+          <div class="title">
+            <h2>Booking History</h2>
+          </div>
+          {% if history %}
+          <div class="history-wrapper">
+            <table>
+              <thead>
+                <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Price (MWK)</th>
+                <th>Date</th>
+              </tr>
+              </thead>
+              <tbody>
+                {% for item in history %}
+                <tr>
+                  <td> {{item.accommodation.title}}</td>
+                  <td>{{item.accommodation.township}}</td>
+                  <td>{{item.accommodation.price}}</td>
+                  <td>{{item.created_at|timesince}}</td>
+                </tr>
+                {% endfor %}
+                
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="no-history">
+            <p>You have no any booking history</p>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+{% endblock  %}

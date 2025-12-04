@@ -1,0 +1,78 @@
+{% extends "index.html" %}
+{% block content %}
+<header>
+{% include "../components/NavBar.html" %}
+</header>
+<main class="main-section">
+      <section class="detail-container">
+        <div class="detail-wrapper">
+          <div class="detail-image">
+            {% if listing.accommodation %}
+            {% for image in listing.accommodation.all %}
+            <img src="{{image.image.url}}" alt="" />
+            {% endfor %}
+            {% endif %}
+          </div>
+          <div class="detail-text">
+            <h2>{{listing.title}}</h2>
+            <h3>{{listing.township}}</h3>
+            <p>{{listing.description}}</p>
+            <div class="detail-quantiy">
+                <p class="place">
+                  {{listing.num_beds}} 
+                  <span>Place</span> 
+                </p>
+                <p class="students">
+                  {{listing.num_students}}
+                  <span>Students Needed</span> 
+                </p>
+
+            </div>
+            <h4>MK {{listing.price}}<span>/month</span></h4>
+            <div class="detail-btn">
+              <a href="{% url 'booking' listing.id%}" >
+                <button class="book-btn">BOOK</button>
+              </a>
+              <a href="">
+                 <button class="contact-btn">CONTACT US</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="">
+        <div class="title">
+          <h2>YOU MAY ALSO LIKE</h2>
+        </div>
+        <div class="card-wrapper">
+          {% if listings %}
+          {% for item in listings %}
+        <div class="card">
+          <a href="{% url 'listing-detail' item.id %}">
+            {% if item.accommodation %}
+              {% for image  in item.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+            <div class="card-text">
+              <h3>{{item.title}}</h3>
+              <p>{{item.description|truncatewords:15}}</p>
+              <h4>MK {{item.price}} <span>/month</span></h4>
+              <a href="{% url 'booking' item.id %}">
+                <button class="btn-fill">Book Now</button>
+              </a>
+            </div>
+          </a>
+        </div>
+        
+        {% endfor %}
+          {% else %}
+          <div class="">
+            <p>No any related accommodations</p>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+{% endblock  %}

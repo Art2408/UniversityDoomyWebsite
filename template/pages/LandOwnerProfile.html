@@ -1,0 +1,105 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+<header>
+    {% include "../components/NavBar.html" %}
+</header>
+<main class="land-main">
+      <section class="profile-container container">
+        <div class="profile-wrapper">
+          {% if request.user.profile %}
+          <img src="{{request.user.profile.url}}" alt="" />
+          {% else %}
+          <img src="{% static 'default/profile.png' %}" alt="" />
+          {% endif %}
+          <div class="profile-text">
+            <h2>{{request.user.username}}</h2>
+            <h3>{{request.user.email}}</h3>
+            <div class="profile-btn">
+              <button class="btn-fill">Update Profile</button>
+              <button class="btn-outline">Log Out</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="pay-container">
+        <h3>PAYMENTS</h3>
+        <div class="pay-wrapper">
+          <div class="pay-card">
+            <h3>Airtel Money</h3>
+            <p>0994348717</p>
+            <div class="land-card-btn">
+              <button class="edit-btn">Edit</button>
+              <button class="del-btn">Delete</button>
+            </div>
+          </div>
+          <div class="pay-card">
+            <h3>Tnm Mpamba</h3>
+            <p>088249010</p>
+            <div class="land-card-btn">
+              <button class="edit-btn">Edit</button>
+              <button class="del-btn">Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="pay-btn">
+          <button class="btn-fill">Add Method</button>
+        </div>
+      </section>
+      <section class="land-booked-container">
+        <div class="title">
+          <h2>MY CLIENTS ({{bookings.count}})</h2>
+        </div>
+        <div class="land-booked-wrapper">
+          {% for item in bookings %}
+          <a href="" class="booked-card">
+            {% if item.accommodation.accommodation %}
+            {% for image in item.accommodation.accommodation.all %}
+            <img src="{{image.image.url}}" alt="" />
+            {% endfor %}
+            {% endif %}
+            <div class="booked-text">
+              <h3>{{item.accommodation.title}}</h3>
+              <h4>{{item.student.user.username}}</h4>
+              {% if item.status %}
+                <h5>Paid</h5>
+              {% else %}
+                <h5>MWK {{item.accommodation.price}}</h5> 
+              {% endif %}
+            </div>
+          </a>
+          {% endfor %}
+          
+        </div>
+      </section>
+      <section class="land-card-container">
+        <div class="title">
+          <h2>MY LISTINGS ({{listings.count}})</h2>
+        </div>
+        <div class="land-card-wrapper">
+          {% for item in listings %}
+          <a href="" class="land-card">
+              {% if item.accommodation %}
+              {% for image  in item.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+              <div class="land-card-text">
+                <h3>{{item.title}}</h3>
+
+                <h4>{{item.price}} <span>/month</span></h4>
+                <div class="land-card-btn">
+                  <button class="edit-btn">Edit</button>
+                  <button class="del-btn">Delete</button>
+                </div>
+              </div>
+          </a>
+          {% endfor %}
+          
+        </div>
+        <div class="land-btn">
+          <a href="{% url 'create-listing' %}" class="btn-fill">Create New</a>
+        </div>
+      </section>
+    </main>
+{% endblock %}

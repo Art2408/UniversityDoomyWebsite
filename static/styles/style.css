@@ -1,0 +1,270 @@
+:root{
+    --primary:#2293fd;
+    --secondary:#fd6722;
+    --secondary-dark:hsl(19,98%,40%);
+    --accent:#332f2d;
+    --bg-color:#000039;
+    --timing:all 300ms ease-in;
+}
+
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background-color: #fff;
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{
+    list-style: none;
+    text-decoration: none;
+}
+
+.btn-fill{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--secondary);
+    color:#fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--timing);
+}
+.btn-fill:hover{
+    background-color: var(--secondary-dark);
+}
+
+.btn-outline{
+    padding: 8px 20px;
+    border: 2px solid var(--secondary);
+    border-radius: 20px;
+    background-color: transparent;
+    color:var(--secondary);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--timing);
+}
+.btn-outline:hover{
+    background-color: var(--secondary);
+    color:#fff;
+
+}
+
+
+header nav{
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--accent);
+    position: fixed;
+    left:0;
+    right: 0;
+    padding: 10px 20px;
+}
+header nav .logo{
+    display: flex;
+    align-items: center;
+}
+
+.logo img{
+    width: 100px;
+}
+
+.nav-links ul{
+    display: flex;
+    gap: 20px;
+}
+.nav-links ul a{
+    color:#fff;
+    font-size: 18px;
+    font-weight: 400;
+    transition: var(--timing);
+}
+.nav-links ul a:hover{
+    color: var(--secondary);
+}
+
+
+.nav-btn{
+   display: flex;
+    align-items: center; 
+}
+.nav-btn .register{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--secondary);
+    color: #fff;
+    transition: var(--timing);
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+}
+.nav-btn .register:hover{
+    background-color: var(--secondary-dark);
+}
+.nav-btn .user-icon{
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+.nav-btn .user-icon img{
+    width: 30px;
+}
+
+/* ----------------- mobile responsive style ---------------------- */
+ 
+.mobile-btn{
+    display: none;
+}
+
+.mobile-nav{
+    display: none;
+    position: fixed;
+    top: 6rem;
+    color: #fff;
+    width: 100%;
+    justify-content: center;
+}
+.mobile-wrapper{
+    background-color: var(--accent);
+    border-radius: 10px;
+    width: 80%;
+}
+
+.mobile-links li{
+    padding: 10px 0px;
+}
+.mobile-links li a{
+    color:#fff;
+    font-size: 18px;
+    font-weight: 500;
+}
+.mobile-nav-btn{
+    padding: 1rem 30px;
+}
+
+
+/* ------------------- home section style ------------------------------ */
+.title{
+    padding: 10px 0px;
+}
+
+.title h2{
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 18px;
+}
+.title h3{
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+.title p{
+    text-align: center;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.container{
+    padding: 1rem;
+}
+.card-wrapper{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card{
+    width: 300px;
+}
+.card img{
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px 0px 20px 0px;
+}
+.card .card-text{
+    padding: 0px 10px;
+}
+.card-text h3{
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 18px;
+    font-size: 20px;
+}
+.card-text p{
+    line-height: 24px;
+    color:rgba(0,0,0,0.6);
+    font-weight: 500;
+    font-size: 14px;
+}
+.card-text h4{
+    font-weight: 500;
+    line-height: 24px;
+    font-size: 20px;
+    color:var(--secondary);
+}
+.card-text h4 span{
+    font-size: 16px;
+}
+
+
+
+
+/* ------------ screen media breakpoints --------------------------/
+/* --------------- mobile phone ------------- */
+
+@media screen and (max-width:475px) {
+    nav{
+        padding: 10px 0px;
+    }
+    .nav-links li{
+        display: none;
+    }
+    .nav-btn {
+        display: none;
+    }
+    .container{
+        padding: 10px 4px;
+    }
+
+    .mobile-btn{
+        display: flex;
+    }
+    .cancel-btn{
+        display: none;
+    }
+
+    .mobile-wrapper{
+        width: 90%;
+    }
+}
+
+@media screen and (max-width:675px) {
+    nav{
+        padding: 10px 0px;
+    }
+    .nav-links li{
+        display: none;
+    }
+    .nav-btn {
+        display: none;
+    }
+    .container{
+        padding: 10px 4px;
+    }
+    
+    .mobile-btn{
+        display: flex;
+    }
+    .mobile-wrapper{
+        width: 60%;
+    }
+}

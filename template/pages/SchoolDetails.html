@@ -1,0 +1,62 @@
+{% extends "index.html" %} {% block content %}
+<header>{% include "../components/NavBar.html" %}</header>
+<main class="main-section">
+  <section class="container">
+    <div class="uni-wrapper">
+      <div class="uni-logo">
+        <img src="{{school.logo.url}}" alt="" />
+      </div>
+      <div class="uni-text">
+        <h2>{{school.name}}</h2>
+        <h4>Accommodation</h4>
+        <div class="uni-book">
+          <div class="book-cont">
+            <h3>100</h3>
+            <p class="book">Book</p>
+          </div>
+          <div class="booked-cont">
+            <h3>50</h3>
+            <p class="booked">Booked</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="location-wrapper">
+      <div class="title">
+        <h2>LOCATIONS</h2>
+      </div>
+
+      <ul>
+        {% for item in areas %}
+        <li><a href="">{{item.area}}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  <section class="container">
+    <div class="card-wrapper">
+      {% for item in listings %}
+        <div class="card">
+          <a href="{% url 'listing-detail' item.id %}">
+            {% if item.accommodation %}
+              {% for image  in item.accommodation.all %}
+                <img src="{{ image.image.url}}" alt="" />
+              {% endfor %}
+            {% endif %}
+            <div class="card-text">
+              <h3>{{item.title}}</h3>
+              <p>{{item.description|truncatewords:15}}</p>
+              <h4>MK {{item.price}} <span>/month</span></h4>
+              <a href="{% url 'booking' item.id %}">
+                <button class="btn-fill">Book Now</button>
+              </a>
+            </div>
+          </a>
+        </div>
+        
+        {% endfor %}
+    </div>
+  </section>
+</main>
+
+{% endblock %}
